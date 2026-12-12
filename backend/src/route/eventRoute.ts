@@ -1,0 +1,17 @@
+import { Router } from 'express'
+import isAuth, { isAdmin } from '../middleware/isAuth.js'
+import validate from '../middleware/validate.js'
+import { addSeats, createEvent, deleteEvent, getEvents, updateEvent } from '../controllers/eventController.js'
+import { addSeatsSchema, createEventSchema, updateEventSchema } from '../validators/eventValidator.js'
+
+const eventRouter = Router()
+
+eventRouter.use(isAuth)
+
+eventRouter.get('/', getEvents)
+eventRouter.post('/', isAdmin, validate(createEventSchema), createEvent)
+eventRouter.put('/:id', isAdmin, validate(updateEventSchema), updateEvent)
+eventRouter.delete('/:id', isAdmin, deleteEvent)
+eventRouter.post('/:id/add-seats', isAdmin, validate(addSeatsSchema), addSeats)
+
+export default eventRouter
