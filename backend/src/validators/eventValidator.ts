@@ -16,4 +16,19 @@ export const createEventSchema = z.object({
 
 export const updateEventSchema = createEventSchema.partial()
 
+const text = z.string().trim().max(100).optional()
+const price = (label: string) => z.coerce.number(`${label} must be a number`).min(0).optional()
+
+export const searchSchema = z.object({
+  name: text,
+  venue: text,
+  category: createEventSchema.shape.category.optional(),
+  from: z.coerce.date('Invalid from date').optional(),
+  to: z.coerce.date('Invalid to date').optional(),
+  minPrice: price('Min price'),
+  maxPrice: price('Max price'),
+})
+
+export type EventFilters = z.infer<typeof searchSchema>
+
 export const addSeatsSchema = z.object({ seats: wholeNumber('Seats').min(1, 'Add at least 1 seat') })
