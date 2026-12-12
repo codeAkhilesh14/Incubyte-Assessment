@@ -25,6 +25,11 @@ Browse upcoming concerts, conferences, sports and theatre, book seats in a coupl
 ![Coverage](https://img.shields.io/badge/coverage-97%25-22c55e?style=flat-square)
 ![TDD](https://img.shields.io/badge/workflow-red→green→refactor-111111?style=flat-square)
 ![AI assisted](https://img.shields.io/badge/AI_assisted-Claude_Code-d97757?style=flat-square)
+![Vercel](https://img.shields.io/badge/deployed_on-Vercel-000000?style=flat-square&logo=vercel)
+
+### [🌐 Live demo → ticketly-taupe.vercel.app](https://ticketly-taupe.vercel.app)
+
+<sub>API: <a href="https://ticketly-api-ochre.vercel.app/api/health">ticketly-api-ochre.vercel.app</a> · demo admin: <code>admin@ticketly.com</code> / <code>admin123</code></sub>
 
 <br />
 
@@ -492,7 +497,7 @@ _To fill in: your own reflection, in your own words._
 - [ ] Refresh tokens / httpOnly cookie sessions
 - [ ] Pagination for large event lists
 - [ ] Frontend component tests (React Testing Library)
-- [ ] Deploy (Vercel + Render) with a live demo link
+- [x] Deploy on Vercel (frontend + Express API as a serverless function) with a live demo link
 
 <div align="center">
 <br />
