@@ -6,6 +6,7 @@ import { useAppDispatch, useAppSelector } from '../redux/store'
 import { logout } from '../redux/userSlice'
 import ThemeToggle from './ThemeToggle'
 import Logo from './Logo'
+import ProfileMenu from './ProfileMenu'
 
 const links = [
   { to: '/', label: 'Events' },
@@ -38,15 +39,8 @@ const Nav = () => {
 
         <div className='ml-auto flex items-center gap-2'>
           <ThemeToggle />
-          <div className='hidden items-center gap-3 border-l border-neutral-200 pl-3 md:flex dark:border-neutral-800'>
-            <div className='grid size-9 place-items-center rounded-full bg-neutral-900 text-sm font-semibold text-white dark:bg-white dark:text-neutral-900'>
-              {userData?.name.slice(0, 1).toUpperCase()}
-            </div>
-            <div className='leading-tight'>
-              <p className='text-sm font-medium'>{userData?.name}</p>
-              <p className='text-xs capitalize text-neutral-500'>{userData?.role}</p>
-            </div>
-            <button className='icon-btn' onClick={handleLogOut} title='Log out' aria-label='Log out'><IoLogOutOutline size={19} /></button>
+          <div className='hidden border-l border-neutral-200 pl-2 md:block dark:border-neutral-800'>
+            <ProfileMenu />
           </div>
           <button className='icon-btn md:hidden' onClick={() => setOpen((prev) => !prev)} aria-label='Menu'>
             {open ? <IoClose size={20} /> : <IoMenu size={20} />}
