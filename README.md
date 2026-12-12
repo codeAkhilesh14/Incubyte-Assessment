@@ -29,8 +29,6 @@ Browse upcoming concerts, conferences, sports and theatre, book seats in a coupl
 
 ### [🌐 Live demo → ticketly-taupe.vercel.app](https://ticketly-taupe.vercel.app)
 
-<sub>API: <a href="https://ticketly-api-ochre.vercel.app/api/health">ticketly-api-ochre.vercel.app</a> · demo admin: <code>admin@ticketly.com</code> / <code>admin123</code></sub>
-
 <br />
 
 <img src="docs/screenshots/home-dark.png" alt="Ticketly dashboard" width="100%" />
@@ -39,8 +37,19 @@ Browse upcoming concerts, conferences, sports and theatre, book seats in a coupl
 
 <br />
 
+## 🌍 Live demo
+
+| | URL |
+|---|---|
+| 🌐 **App** | **https://ticketly-taupe.vercel.app** |
+| ⚙️ **API** | https://ticketly-api-ochre.vercel.app/api/health |
+| 👤 **Demo admin** | `admin@ticketly.com` / `admin123` |
+
+> Sign up with any email to try it as a normal user, or log in as the demo admin to create, edit and delete events and add seats. Both apps run on Vercel (the Express API as a serverless function) against MongoDB Atlas.
+
 ## 📑 Contents
 
+- [Live demo](#-live-demo)
 - [Highlights](#-highlights)
 - [Architecture](#-architecture)
 - [Screenshots](#-screenshots)
