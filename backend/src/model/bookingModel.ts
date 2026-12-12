@@ -12,6 +12,6 @@ const bookingSchema = new Schema(
   { timestamps: true, versionKey: false },
 )
 
-bookingSchema.index({ user: 1, createdAt: -1 }) // "my bookings" query
+bookingSchema.index({ user: 1, createdAt: -1, _id: -1 }) // "my bookings" query
 
 export default model('Booking', bookingSchema)

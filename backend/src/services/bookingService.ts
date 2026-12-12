@@ -26,3 +26,27 @@ export const bookTickets = async (userId: string, eventId: string, tickets: numb
     throw error
   }
 }
+
+export const myBookings = (userId: string) =>
+  Booking.find({ user: userId })
+    .sort({ createdAt: -1, _id: -1 })
+    .populate('event', 'code name venue category date price')
+    .lean()
+
+export const cancelBooking = async (userId: string, bookingId: string) => {
+  const booking = await Booking.findById(bookingId).populate<{ event: { date: Date } | null }>('event', 'date').lean()
+  if (!booking) throw new AppError(404, 'Booking not found')
+  if (booking.user.toString() !== userId) throw new AppError(403, 'You can only cancel your own bookings')
+  if (booking.status === 'cancelled') throw new AppError(400, 'Booking is already cancelled')
+  if (booking.event && booking.event.date <= new Date()) throw new AppError(400, 'Cannot cancel after the event has started')
+
+  // flip status only if still confirmed, so two parallel cancels can't both return the seats
+  const cancelled = await Booking.findOneAndUpdate(
+    { _id: bookingId, status: 'confirmed' },
+    { status: 'cancelled' },
+    { returnDocument: 'after' },
+  )
+  if (!cancelled) throw new AppError(400, 'Booking is already cancelled')
+  await Event.updateOne({ _id: cancelled.event }, { $inc: { seats: cancelled.tickets } })
+  return cancelled
+}

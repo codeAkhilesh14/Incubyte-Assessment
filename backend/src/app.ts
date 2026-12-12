@@ -3,6 +3,7 @@ import cors from 'cors'
 import errorHandler from './middleware/errorHandler.js'
 import authRouter from './route/authRoute.js'
 import eventRouter from './route/eventRoute.js'
+import bookingRouter from './route/bookingRoute.js'
 
 const app = express()
 
@@ -15,6 +16,7 @@ app.get('/api/health', (_req, res) => {
 
 app.use('/api/auth', authRouter)
 app.use('/api/events', eventRouter)
+app.use('/api/bookings', bookingRouter)
 
 app.use(errorHandler)
 
