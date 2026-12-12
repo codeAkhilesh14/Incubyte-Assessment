@@ -15,7 +15,7 @@ const App = () => {
 
   return (
     <>
-      <ToastContainer position='bottom-right' autoClose={3000} theme='colored' hideProgressBar />
+      <ToastContainer position='bottom-right' autoClose={3000} theme='dark' hideProgressBar />
       <Suspense>
         <Routes>
           <Route path='/login' element={!userData ? <Login /> : <Navigate to='/' />} />
